@@ -1,0 +1,37 @@
+# Practical 29: Classifier Accuracy using a Confusion Matrix
+
+# Sample actual labels (1 = Positive, 0 = Negative)
+actual = [1, 0, 1, 1, 0, 1, 0, 0, 1, 0]
+
+# Sample predicted labels from a classifier
+predicted = [1, 0, 1, 0, 0, 1, 1, 0, 1, 0]
+
+# Initialize confusion matrix counts
+TP = 0  # True Positive  (actual=1, predicted=1)
+TN = 0  # True Negative  (actual=0, predicted=0)
+FP = 0  # False Positive (actual=0, predicted=1)
+FN = 0  # False Negative (actual=1, predicted=0)
+
+# Populate the confusion matrix
+for a, p in zip(actual, predicted):
+    if a == 1 and p == 1:
+        TP += 1
+    elif a == 0 and p == 0:
+        TN += 1
+    elif a == 0 and p == 1:
+        FP += 1
+    elif a == 1 and p == 0:
+        FN += 1
+
+# Calculate accuracy: (TP + TN) / (TP + TN + FP + FN)
+total = TP + TN + FP + FN
+accuracy = (TP + TN) / total
+accuracy_percent = accuracy * 100
+
+# Display results
+print("=== Confusion Matrix ===")
+print(f"True Positive  (TP) : {TP}")
+print(f"True Negative  (TN) : {TN}")
+print(f"False Positive (FP) : {FP}")
+print(f"False Negative (FN) : {FN}")
+print(f"\nAccuracy            : {accuracy:.2f} ({accuracy_percent:.2f}%)")
