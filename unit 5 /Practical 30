@@ -1,0 +1,49 @@
+# Practical 30: Rule-Based Loan Approval Classifier & Evaluation
+
+# Sample dataset: (Income, Credit Score, Actual Status: 1 = Approved, 0 = Rejected)
+applicants = [
+    (60000, 720, 1),
+    (25000, 580, 0),
+    (50000, 680, 1),
+    (30000, 620, 0),
+    (75000, 750, 1),
+    (40000, 650, 0),
+    (55000, 700, 1),
+    (20000, 540, 0),
+    (48000, 660, 1),
+    (35000, 600, 0)
+]
+
+# Rule-based classifier: Approve if income >= 45000 AND credit score >= 650
+def predict_loan(income, credit_score):
+    if income >= 45000 and credit_score >= 650:
+        return 1  # Approved
+    else:
+        return 0  # Rejected
+
+# Initialize confusion matrix counts
+TP = TN = FP = FN = 0
+
+# Evaluate predictions
+for income, credit_score, actual in applicants:
+    pred = predict_loan(income, credit_score)
+    if actual == 1 and pred == 1:
+        TP += 1
+    elif actual == 0 and pred == 0:
+        TN += 1
+    elif actual == 0 and pred == 1:
+        FP += 1
+    elif actual == 1 and pred == 0:
+        FN += 1
+
+# Calculate Precision, Recall, and F1-score
+precision = TP / (TP + FP) if (TP + FP) > 0 else 0
+recall = TP / (TP + FN) if (TP + FN) > 0 else 0
+f1_score = (2 * precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
+
+# Display results
+print("=== Loan Approval Evaluation Metrics ===")
+print(f"TP: {TP}, TN: {TN}, FP: {FP}, FN: {FN}")
+print(f"Precision : {precision:.2f}")
+print(f"Recall    : {recall:.2f}")
+print(f"F1-Score  : {f1_score:.2f}")
