@@ -1,0 +1,50 @@
+# Practical 10: Simulated Annealing
+
+import math
+import random
+
+# Objective Function
+def objective(x):
+    return -(x - 5) ** 2 + 25
+
+# Simulated Annealing Algorithm
+def simulated_annealing(start):
+    current = start
+    best = current
+    temperature = 100
+
+    while temperature > 0.1:
+
+        # Generate neighbour
+        neighbour = current + random.uniform(-1, 1)
+
+        # Calculate difference
+        delta = objective(neighbour) - objective(current)
+
+        # Accept better solution
+        if delta > 0:
+            current = neighbour
+
+        # Sometimes accept worse solution
+        elif random.random() < math.exp(delta / temperature):
+            current = neighbour
+
+        # Update best solution
+        if objective(current) > objective(best):
+            best = current
+
+        # Reduce temperature
+        temperature *= 0.95
+
+    return best, objective(best)
+
+
+# Starting solution
+start = 0
+
+# Execute algorithm
+solution, value = simulated_annealing(start)
+
+print("Initial Solution:", start)
+print("Best Solution:", round(solution, 2))
+print("Maximum Value:", round(value, 2))
