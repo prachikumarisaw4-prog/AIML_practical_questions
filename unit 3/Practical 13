@@ -1,0 +1,82 @@
+# Function to check if the Blocks World state is valid
+def check_valid_state(blocks, on, on_table, clear):
+    # Rule 1: A block cannot be on top of itself
+    for top, bottom in on.items():
+        if top == bottom:
+            print(f"Invalid: Block {top} cannot be on itself.")
+            return False
+
+    # Rule 2: Every block must be either ON another block or ON_TABLE (not both, not neither)
+    for b in blocks:
+        if b in on and b in on_table:
+            print(f"Invalid: Block {b} cannot be both ON a block and ON_TABLE.")
+            return False
+        if b not in on and b not in on_table:
+            print(f"Invalid: Block {b} is floating (not placed anywhere).")
+            return False
+
+    # Rule 3: Two blocks cannot be directly on top of the same block
+    supporting_blocks = list(on.values())
+    for b in supporting_blocks:
+        if supporting_blocks.count(b) > 1:
+            print(f"Invalid: More than one block is stacked on top of {b}.")
+            return False
+
+    # Rule 4: A block is CLEAR only if nothing is on top of it
+    for b in blocks:
+        if b in supporting_blocks and b in clear:
+            print(f"Invalid: Block {b} has something on it, so it cannot be CLEAR.")
+            return False
+        if b not in supporting_blocks and b not in clear:
+            print(f"Invalid: Block {b} has nothing on it, so it must be CLEAR.")
+            return False
+
+    # Rule 5: Check for circular stacking (example: A on B, and B on A)
+    for b in blocks:
+        visited = set()
+        curr = b
+        while curr in on:
+            if curr in visited:
+                print(f"Invalid: Circular stacking found involving block {b}.")
+                return False
+            visited.add(curr)
+            curr = on[curr]
+
+    # If all rules pass, the state is valid
+    return True
+
+
+# --- Main Program ---
+
+# List of all blocks in the world
+blocks = {'A', 'B', 'C'}
+
+# 1. Test a VALID state
+# Setup: A is on B, B is on Table, C is on Table. A and C are clear.
+on_1 = {'A': 'B'}
+on_table_1 = {'B', 'C'}
+clear_1 = {'A', 'C'}
+
+print("--- Test Case 1 ---")
+if check_valid_state(blocks, on_1, on_table_1, clear_1):
+    print("Valid State!")
+
+# 2. Test an INVALID state
+# Setup: B is marked as clear, even though A is sitting on top of it.
+on_2 = {'A': 'B'}
+on_table_2 = {'B', 'C'}
+clear_2 = {'A', 'B', 'C'}
+
+print("\n--- Test Case 2 ---")
+if check_valid_state(blocks, on_2, on_table_2, clear_2):
+    print("Valid State!")
+
+# 3. Test a CIRCULAR state
+# Setup: A is on B, and B is on A.
+on_3 = {'A': 'B', 'B': 'A'}
+on_table_3 = {'C'}
+clear_3 = {'C'}
+
+print("\n--- Test Case 3 ---")
+if check_valid_state(blocks, on_3, on_table_3, clear_3):
+    print("Valid State!")
