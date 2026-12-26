@@ -1,0 +1,37 @@
+# Practical 2: Arithmetic Operations, Factorial and Fibonacci
+
+# Basic Arithmetic Operations
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+
+if b != 0:
+    print("Division:", a / b)
+else:
+    print("Division not possible")
+
+# Factorial using Recursion
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+num = int(input("\nEnter number for factorial: "))
+print("Factorial:", factorial(num))
+
+# Fibonacci Series using Recursion
+def fibonacci(n):
+    if n <= 1:
+        return n
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
+
+terms = int(input("\nEnter number of Fibonacci terms: "))
+
+print("Fibonacci Series:")
+for i in range(terms):
+    print(fibonacci(i), end=" ")
