@@ -1,0 +1,36 @@
+# Practical 21: Uncertain Reasoning using Confidence Factors (Certainty Factors)
+
+# Function to combine two Certainty Factors (CF) for the same hypothesis
+# Standard MYCIN formula when both CFs are positive: CF_combined = CF1 + CF2 * (1 - CF1)
+def combine_cf(cf1, cf2):
+    return cf1 + cf2 * (1 - cf1)
+
+# --- Main Program ---
+print("=== Uncertain Reasoning: Disease Diagnosis (Certainty Factors) ===")
+
+# Ask the user for symptoms
+fever = input("Does the patient have a fever? (yes/no): ").strip().lower()
+cough = input("Does the patient have a cough? (yes/no): ").strip().lower()
+body_ache = input("Does the patient have body ache? (yes/no): ").strip().lower()
+
+# Start with 0 confidence for Flu
+cf_flu = 0.0
+
+# Rule 1: IF fever THEN flu (confidence weight = 0.6)
+if fever == "yes":
+    cf_flu = combine_cf(cf_flu, 0.6)
+    print(f"Rule 1 triggered (Fever)     -> Updated CF = {cf_flu:.2f}")
+
+# Rule 2: IF cough THEN flu (confidence weight = 0.5)
+if cough == "yes":
+    cf_flu = combine_cf(cf_flu, 0.5)
+    print(f"Rule 2 triggered (Cough)     -> Updated CF = {cf_flu:.2f}")
+
+# Rule 3: IF body ache THEN flu (confidence weight = 0.4)
+if body_ache == "yes":
+    cf_flu = combine_cf(cf_flu, 0.4)
+    print(f"Rule 3 triggered (Body Ache) -> Updated CF = {cf_flu:.2f}")
+
+# Final Result
+print("\n=== Final Diagnosis ===")
+print(f"Combined Confidence Factor for Flu: {cf_flu:.2f} ({cf_flu * 100:.1f}%)")
