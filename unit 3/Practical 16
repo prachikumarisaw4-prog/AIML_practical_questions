@@ -1,0 +1,67 @@
+# Represent the Semantic Network as a dictionary (graph)
+# Format: node -> list of (relation, target) pairs
+semantic_network = {
+    "Sparrow": [("is_a", "Bird")],
+    "Dog": [("is_a", "Mammal")],
+    "Bird": [("is_a", "Animal"), ("has", "Wings"), ("can", "Fly")],
+    "Mammal": [("is_a", "Animal"), ("has", "Fur")],
+    "Animal": [("can", "Breathe"), ("needs", "Food")]
+}
+
+# Function to infer new facts using Forward Chaining
+def forward_chaining(network):
+    # Store all known facts as tuples: (subject, relation, object)
+    facts = set()
+    for subject, edges in network.items():
+        for relation, obj in edges:
+            facts.add((subject, relation, obj))
+
+    print("=== Initial Facts ===")
+    for s, r, o in sorted(facts):
+        print(f"  {s} --({r})--> {o}")
+
+    # Keep applying rules until no new facts can be inferred
+    inferred_any = True
+    while inferred_any:
+        inferred_any = False
+        new_facts = set()
+
+        for s1, r1, o1 in facts:
+            # Rule 1 (Transitivity of 'is_a'):
+            # If A is_a B and B is_a C  ==>  A is_a C
+            if r1 == "is_a":
+                for s2, r2, o2 in facts:
+                    if s2 == o1 and r2 == "is_a":
+                        new_fact = (s1, "is_a", o2)
+                        if new_fact not in facts:
+                            new_facts.add(new_fact)
+                            inferred_any = True
+
+                    # Rule 2 (Property Inheritance):
+                    # If A is_a B and B has/can/needs C  ==>  A has/can/needs C
+                    if s2 == o1 and r2 in ("has", "can", "needs"):
+                        new_fact = (s1, r2, o2)
+                        if new_fact not in facts:
+                            new_facts.add(new_fact)
+                            inferred_any = True
+
+        # Add newly inferred facts to our known facts
+        facts.update(new_facts)
+
+    return facts
+
+
+# --- Main Program ---
+all_facts = forward_chaining(semantic_network)
+
+print("\n=== All Facts After Forward Chaining ===")
+for s, r, o in sorted(all_facts):
+    print(f"  {s} --({r})--> {o}")
+
+# Example query on the inferred knowledge
+print("\n=== Sample Inference Check ===")
+query = ("Sparrow", "can", "Breathe")
+if query in all_facts:
+    print(f"Inferred: Yes, {query[0]} {query[1]} {query[2]}.")
+else:
+    print(f"Inferred: No, cannot prove {query}.")
