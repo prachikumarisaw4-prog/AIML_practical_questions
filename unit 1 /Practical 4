@@ -1,0 +1,24 @@
+# Practical 4: College Timetable Database
+
+# Creating timetable database
+timetable = {
+    "Monday": ["Python", "DSA", "Maths", "AIML"],
+    "Tuesday": ["Java", "Python", "English", "DSA"],
+    "Wednesday": ["AIML", "Maths", "Java", "Python"],
+    "Thursday": ["DSA", "AIML", "Python", "Maths"],
+    "Friday": ["Java", "DSA", "AIML", "English"]
+}
+
+# Display complete timetable
+print("College Timetable")
+
+for day, subjects in timetable.items():
+    print(day, ":", subjects)
+
+# Search timetable for a particular day
+day = input("\nEnter day to check timetable: ").capitalize()
+
+if day in timetable:
+    print("Timetable for", day, ":", timetable[day])
+else:
+    print("Invalid day!")
