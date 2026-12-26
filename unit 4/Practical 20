@@ -1,0 +1,44 @@
+# Simple Bayesian Network: Classic Burglary-Alarm Problem
+# Network structure: Burglary (B) -> Alarm (A) <- Earthquake (E)
+
+# 1. Prior Probabilities (CPTs)
+P_B = 0.001   # Probability of Burglary
+P_E = 0.002   # Probability of Earthquake
+
+# Conditional Probability Table for Alarm given (Burglary, Earthquake)
+P_A_given_BE = {
+    (True, True): 0.95,
+    (True, False): 0.94,
+    (False, True): 0.29,
+    (False, False): 0.001
+}
+
+# Helper function to compute Joint Probability: P(B, E, A) = P(B) * P(E) * P(A | B, E)
+def joint_prob(b, e, a):
+    pb = P_B if b else (1 - P_B)
+    pe = P_E if e else (1 - P_E)
+    pa = P_A_given_BE[(b, e)] if a else (1 - P_A_given_BE[(b, e)])
+    return pb * pe * pa
+
+# 2. Compute a specific Joint Probability
+# Example: Burglary=True, Earthquake=False, Alarm=True
+jp = joint_prob(True, False, True)
+print(f"Joint Probability P(B=True, E=False, A=True) = {jp:.6f}")
+
+# 3. Compute Posterior Probability: P(Burglary=True | Alarm=True)
+# Total probability of Alarm=True (sum over all B and E combinations)
+p_alarm_true = (
+    joint_prob(True, True, True) +
+    joint_prob(True, False, True) +
+    joint_prob(False, True, True) +
+    joint_prob(False, False, True)
+)
+
+# Sum of joint probabilities where both Burglary=True and Alarm=True
+p_burglary_and_alarm = joint_prob(True, True, True) + joint_prob(True, False, True)
+
+# Bayes' Rule: P(B=True | A=True) = P(B=True, A=True) / P(A=True)
+p_burglary_given_alarm = p_burglary_and_alarm / p_alarm_true
+
+print(f"Total Probability P(Alarm=True)               = {p_alarm_true:.6f}")
+print(f"Posterior Probability P(Burglary | Alarm)     = {p_burglary_given_alarm:.4f} ({p_burglary_given_alarm * 100:.2f}%)")
