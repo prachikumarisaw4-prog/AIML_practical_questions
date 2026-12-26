@@ -1,0 +1,25 @@
+# Practical 3: List Operations
+
+# Creating a list
+numbers = [10, 20, 30, 40, 50]
+
+print("Original List:", numbers)
+
+# Append Operation
+numbers.append(60)
+print("After Append:", numbers)
+
+# Reverse Operation
+numbers.reverse()
+print("After Reverse:", numbers)
+
+# Search Operation
+search = int(input("Enter number to search: "))
+
+if search in numbers:
+    print(search, "is found in the list")
+else:
+    print(search, "is not found in the list")
+
+# Length Operation
+print("Length of List:", len(numbers))
