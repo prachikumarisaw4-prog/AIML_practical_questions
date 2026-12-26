@@ -1,0 +1,36 @@
+# Practical 28: Bias-Variance Tradeoff using Decision Tree Depth
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# 1. Generate a synthetic dataset and split into train/test sets
+X, y = make_classification(
+    n_samples=300, n_features=5, n_informative=3, random_state=42
+)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+print("=== Bias-Variance Tradeoff (Decision Tree) ===")
+print(f"{'Max Depth':<12} {'Train Acc':<12} {'Test Acc':<12} {'Status'}")
+print("-" * 55)
+
+# 2. Test the classifier with varying complexity (max_depth)
+for depth in [1, 2, 4, 8, None]:
+    model = DecisionTreeClassifier(max_depth=depth, random_state=42)
+    model.fit(X_train, y_train)
+
+    train_acc = accuracy_score(y_train, model.predict(X_train))
+    test_acc = accuracy_score(y_test, model.predict(X_test))
+
+    # Label the tradeoff behavior
+    if depth == 1:
+        status = "High Bias (Underfitting)"
+    elif depth in [2, 4]:
+        status = "Good Balance"
+    else:
+        status = "High Variance (Overfitting)"
+
+    depth_str = str(depth) if depth is not None else "None"
+    print(f"{depth_str:<12} {train_acc:<12.2f} {test_acc:<12.2f} {status}")
