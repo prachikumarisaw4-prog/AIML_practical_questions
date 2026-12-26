@@ -1,0 +1,50 @@
+# Practical 11: Map Coloring using CSP
+
+# Available colors
+colors = ['Red', 'Green', 'Blue']
+
+# Map regions and their neighbours
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'C', 'D'],
+    'C': ['A', 'B', 'D'],
+    'D': ['B', 'C']
+}
+
+# Store assigned colors
+color_map = {}
+
+# Check whether color is valid
+def is_safe(region, color):
+    for neighbour in graph[region]:
+        if color_map.get(neighbour) == color:
+            return False
+    return True
+
+# Backtracking function
+def map_coloring(regions):
+    if not regions:
+        return True
+
+    region = regions[0]
+
+    for color in colors:
+        if is_safe(region, color):
+            color_map[region] = color
+
+            if map_coloring(regions[1:]):
+                return True
+
+            del color_map[region]
+
+    return False
+
+# Execute program
+regions = list(graph.keys())
+
+if map_coloring(regions):
+    print("Map Coloring Solution:")
+    for region, color in color_map.items():
+        print(region, ":", color)
+else:
+    print("No solution exists")
