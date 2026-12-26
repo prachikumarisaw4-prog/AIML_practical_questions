@@ -1,0 +1,20 @@
+# Expert System for Car Fault Diagnosis using IF-THEN rules
+
+print("=== Car Fault Diagnosis Expert System ===")
+
+# Ask the user about the car's symptoms
+starts = input("Does the car start? (yes/no): ").strip().lower()
+lights = input("Are the headlights bright? (yes/no): ").strip().lower()
+fuel = input("Is there fuel in the tank? (yes/no): ").strip().lower()
+
+print("\nDiagnosis:")
+
+# Apply IF-THEN production rules
+if starts == "no" and lights == "no":
+    print("-> Fault: Dead battery. Charge or replace the battery.")
+elif starts == "no" and fuel == "no":
+    print("-> Fault: Empty fuel tank. Refuel the car.")
+elif starts == "no" and lights == "yes" and fuel == "yes":
+    print("-> Fault: Starter motor or spark plug issue.")
+else:
+    print("-> No major fault detected. Car seems fine.")
