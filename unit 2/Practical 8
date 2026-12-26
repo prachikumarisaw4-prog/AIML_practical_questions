@@ -1,0 +1,61 @@
+# Practical 8: A* Search Algorithm
+
+import heapq
+
+# Creating a graph with edge costs
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('D', 2), ('E', 5)],
+    'C': [('F', 3)],
+    'D': [('G', 5)],
+    'E': [('G', 2)],
+    'F': [('G', 2)],
+    'G': []
+}
+
+# Heuristic values
+heuristic = {
+    'A': 7,
+    'B': 6,
+    'C': 4,
+    'D': 4,
+    'E': 2,
+    'F': 2,
+    'G': 0
+}
+
+# A* Search Function
+def a_star(start, goal):
+    priority_queue = [(heuristic[start], 0, start, [start])]
+
+    visited = {}
+
+    while priority_queue:
+        f, g, node, path = heapq.heappop(priority_queue)
+
+        if node == goal:
+            return path, g
+
+        if node in visited and visited[node] <= g:
+            continue
+
+        visited[node] = g
+
+        for neighbor, cost in graph[node]:
+            new_g = g + cost
+            new_f = new_g + heuristic[neighbor]
+
+            if neighbor not in visited or new_g < visited[neighbor]:
+                heapq.heappush(
+                    priority_queue,
+                    (new_f, new_g, neighbor, path + [neighbor])
+                )
+
+    return None, float('inf')
+
+
+# Execute A* Search
+path, cost = a_star('A', 'G')
+
+print("Optimal Path:", " -> ".join(path))
+print("Total Path Cost:", cost)
