@@ -1,0 +1,52 @@
+# Dictionary storing elective courses and their related interests/skills
+courses = {
+    "Machine Learning": ["ai", "data", "math", "python"],
+    "Web Development": ["web", "design", "javascript", "html"],
+    "Cybersecurity": ["security", "networking", "hacking", "linux"],
+    "Cloud Computing": ["cloud", "aws", "networking", "devops"],
+    "Mobile App Development": ["app", "android", "design", "java"],
+    "Data Science": ["data", "statistics", "python", "analysis"]
+}
+
+# Function to match student interests with courses
+def recommend_courses(student_interests):
+    scores = {}
+
+    for course, tags in courses.items():
+        # Count how many student interests match the course tags
+        matches = 0
+        for interest in student_interests:
+            if interest in tags:
+                matches += 1
+        
+        # Save the course if it has at least 1 match
+        if matches > 0:
+            scores[course] = matches
+
+    # Sort courses from highest match count to lowest
+    return sorted(scores.items(), key=lambda x: x[1], reverse=True)
+
+
+# --- Main Program ---
+
+print("=== University Course Advisory System ===")
+print("Available interests/skills:")
+print("ai, data, math, python, web, design, javascript, html,")
+print("security, networking, hacking, linux, cloud, aws, devops,")
+print("app, android, java, statistics, analysis\n")
+
+# Get input from the user
+user_input = input("Enter your interests/skills (comma-separated): ")
+
+# Convert input into a clean list of lowercase words
+student_interests = [item.strip().lower() for item in user_input.split(",")]
+
+# Get and display recommendations
+recommendations = recommend_courses(student_interests)
+
+print("\n--- Recommended Elective Courses ---")
+if recommendations:
+    for course, score in recommendations:
+        print(f"- {course} (Matched {score} interest(s))")
+else:
+    print("No matching courses found. Try entering keywords from the list above.")
