@@ -1,0 +1,44 @@
+# Practical 5: Student Performance Analysis
+
+# Student details
+name = input("Enter student name: ")
+
+# Taking marks of five subjects
+marks = []
+
+for i in range(1, 6):
+    mark = int(input("Enter marks of subject " + str(i) + ": "))
+    marks.append(mark)
+
+# Calculate total and average
+total = sum(marks)
+average = total / 5
+
+# Calculate grade
+if average >= 90:
+    grade = "A+"
+elif average >= 80:
+    grade = "A"
+elif average >= 70:
+    grade = "B"
+elif average >= 60:
+    grade = "C"
+elif average >= 40:
+    grade = "D"
+else:
+    grade = "F"
+
+# Pass or Fail
+if all(mark >= 33 for mark in marks):
+    result = "Pass"
+else:
+    result = "Fail"
+
+# Display student performance
+print("\n----- Student Performance Report -----")
+print("Student Name:", name)
+print("Marks:", marks)
+print("Total Marks:", total)
+print("Average Marks:", average)
+print("Grade:", grade)
+print("Result:", result)
