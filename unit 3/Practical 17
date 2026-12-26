@@ -1,0 +1,47 @@
+# Function to check legal eligibility using IF-THEN rule-based reasoning
+def check_eligibility(age, has_id, has_license, is_citizen):
+    print("\n=== Legal Eligibility Report ===")
+
+    # Rule 1: Voting Eligibility
+    # Must be at least 18 years old AND a citizen
+    if age >= 18 and is_citizen:
+        print("Voting Eligibility     : ELIGIBLE (Age >= 18 and Citizen)")
+    else:
+        print("Voting Eligibility     : NOT ELIGIBLE (Requires Age >= 18 and Citizenship)")
+
+    # Rule 2: Driving Eligibility
+    # Must be at least 18 years old AND hold a valid driving license
+    if age >= 18 and has_license:
+        print("Driving Eligibility    : ELIGIBLE (Age >= 18 and Valid License)")
+    elif age >= 16 and not has_license:
+        print("Driving Eligibility    : LEARNER ONLY (Can apply for a learner's permit)")
+    else:
+        print("Driving Eligibility    : NOT ELIGIBLE (Requires Age >= 18 and License)")
+
+    # Rule 3: Employment Eligibility
+    # Must be at least 18 years old AND have a valid government ID
+    if age >= 18 and has_id:
+        print("Employment Eligibility : ELIGIBLE (Age >= 18 and Valid ID)")
+    elif 14 <= age < 18 and has_id:
+        print("Employment Eligibility : LIMITED (Part-time / non-hazardous work only)")
+    else:
+        print("Employment Eligibility : NOT ELIGIBLE (Underage or missing valid ID)")
+
+
+# --- Main Program ---
+
+print("=== Legal Eligibility Checker ===")
+
+# Take user inputs
+age = int(input("Enter your age: "))
+citizen_input = input("Are you a citizen? (yes/no): ").strip().lower()
+id_input = input("Do you have a valid government ID? (yes/no): ").strip().lower()
+license_input = input("Do you have a valid driving license? (yes/no): ").strip().lower()
+
+# Convert 'yes'/'no' responses to True/False
+is_citizen = (citizen_input == "yes")
+has_id = (id_input == "yes")
+has_license = (license_input == "yes")
+
+# Run the rule-based checker
+check_eligibility(age, has_id, has_license, is_citizen)
