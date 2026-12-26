@@ -1,0 +1,35 @@
+# Practical 9: Hill Climbing Algorithm
+
+# Objective function
+def objective(x):
+    return -(x - 5) ** 2 + 25
+
+# Hill Climbing Algorithm
+def hill_climbing(start):
+    current = start
+
+    while True:
+        # Generate neighbours
+        neighbours = [current - 1, current + 1]
+
+        # Find the best neighbour
+        best = max(neighbours, key=objective)
+
+        # Check improvement
+        if objective(best) <= objective(current):
+            break
+
+        current = best
+
+    return current, objective(current)
+
+
+# Starting point
+start = 0
+
+# Execute algorithm
+solution, value = hill_climbing(start)
+
+print("Initial Solution:", start)
+print("Optimal Solution:", solution)
+print("Maximum Value:", value)
