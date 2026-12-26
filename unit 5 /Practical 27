@@ -1,0 +1,21 @@
+# Practical 27: Student Exam Performance Prediction (Rule-Based)
+
+# Function to predict exam outcome based on attendance and internal score
+def predict_performance(attendance, internal_score):
+    if attendance >= 75 and internal_score >= 40:
+        return "PASS (Good chance of clearing the exam)"
+    elif attendance >= 60 and internal_score >= 30:
+        return "BORDERLINE (Needs extra effort and attendance)"
+    else:
+        return "FAIL (At high risk of failing)"
+
+# --- Main Program ---
+print("=== Student Exam Performance Prediction ===")
+
+# Take user inputs
+attendance = float(input("Enter attendance percentage (0-100): "))
+internal_score = float(input("Enter internal assessment score (0-100): "))
+
+# Predict and display the result
+result = predict_performance(attendance, internal_score)
+print("\nPredicted Outcome:", result)
