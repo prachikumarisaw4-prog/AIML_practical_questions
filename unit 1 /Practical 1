@@ -1,0 +1,12 @@
+% Student-Course Knowledge Base
+
+% Facts
+enrolled(prachi, ai).
+enrolled(rahul, java).
+enrolled(priya, python).
+enrolled(aman, c).
+enrolled(prachi, python).
+
+% Rule
+student_course(Student, Course) :-
+    enrolled(Student, Course).
