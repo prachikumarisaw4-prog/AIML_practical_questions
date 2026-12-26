@@ -1,0 +1,51 @@
+# Practical 22: Weather Prediction using Probabilistic (Naive Bayes) Reasoning
+
+# 1. Prior probabilities of weather conditions
+P_rain = 0.4
+P_sunny = 0.6
+
+# 2. Likelihoods: P(Observation | Weather)
+P_high_humidity_given_rain = 0.8
+P_low_humidity_given_rain = 0.2
+
+P_high_humidity_given_sunny = 0.3
+P_low_humidity_given_sunny = 0.7
+
+P_cool_temp_given_rain = 0.7
+P_hot_temp_given_rain = 0.3
+
+P_cool_temp_given_sunny = 0.2
+P_hot_temp_given_sunny = 0.8
+
+# --- Main Program ---
+print("=== Weather Prediction (Probabilistic Model) ===")
+
+# Take observations from the user
+humidity = input("Enter humidity (high/low): ").strip().lower()
+temp = input("Enter temperature (cool/hot): ").strip().lower()
+
+# Pick the matching likelihoods based on user input
+p_h_rain = P_high_humidity_given_rain if humidity == "high" else P_low_humidity_given_rain
+p_t_rain = P_cool_temp_given_rain if temp == "cool" else P_hot_temp_given_rain
+
+p_h_sunny = P_high_humidity_given_sunny if humidity == "high" else P_low_humidity_given_sunny
+p_t_sunny = P_cool_temp_given_sunny if temp == "cool" else P_hot_temp_given_sunny
+
+# Calculate unnormalized posterior scores: P(Weather) * P(Humidity|Weather) * P(Temp|Weather)
+score_rain = P_rain * p_h_rain * p_t_rain
+score_sunny = P_sunny * p_h_sunny * p_t_sunny
+
+# Normalize scores so they add up to 1 (100%)
+total = score_rain + score_sunny
+prob_rain = score_rain / total
+prob_sunny = score_sunny / total
+
+# Display results
+print("\n=== Prediction Results ===")
+print(f"Probability of Rain  : {prob_rain:.4f} ({prob_rain * 100:.2f}%)")
+print(f"Probability of Sunny : {prob_sunny:.4f} ({prob_sunny * 100:.2f}%)")
+
+if prob_rain > prob_sunny:
+    print("Predicted Weather    : RAINY")
+else:
+    print("Predicted Weather    : SUNNY")
