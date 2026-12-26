@@ -1,0 +1,35 @@
+# Practical 25: Simple Naive Bayes Classifier on a Small Dataset
+import numpy as np
+from sklearn.naive_bayes import GaussianNB
+
+# 1. Create a small dataset
+# Features: [Study Hours, Attendance (%)]
+X = np.array([
+    [1, 50],
+    [2, 55],
+    [2, 60],
+    [5, 80],
+    [6, 85],
+    [7, 90]
+])
+
+# Labels: 0 = Fail, 1 = Pass
+y = np.array([0, 0, 0, 1, 1, 1])
+
+# 2. Initialize and train the Naive Bayes model
+model = GaussianNB()
+model.fit(X, y)
+
+# 3. Test data for a new student: [4 hours studied, 75% attendance]
+new_student = np.array([[4, 75]])
+
+# 4. Compute class probabilities and final prediction
+probabilities = model.predict_proba(new_student)
+prediction = model.predict(new_student)
+
+# Display results
+print("=== Naive Bayes Classifier ===")
+print(f"New Student [Study Hours, Attendance]: {new_student[0]}")
+print(f"Probability of Fail (0) : {probabilities[0][0]:.4f} ({probabilities[0][0]*100:.2f}%)")
+print(f"Probability of Pass (1) : {probabilities[0][1]:.4f} ({probabilities[0][1]*100:.2f}%)")
+print("Predicted Outcome       :", "PASS" if prediction[0] == 1 else "FAIL")
