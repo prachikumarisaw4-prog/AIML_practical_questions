@@ -1,0 +1,21 @@
+# Calculate posterior probability using Bayes' Theorem
+# Scenario: Medical diagnostic test for a disease
+
+# Given probabilities
+p_disease = 0.01           # P(D): 1% of people have the disease
+p_pos_given_disease = 0.99 # P(Pos|D): Test is 99% accurate if person has the disease
+p_pos_given_healthy = 0.05 # P(Pos|No D): 5% false positive rate for healthy people
+
+# Probability of not having the disease
+p_healthy = 1 - p_disease  # P(No D)
+
+# Total probability of a positive test: P(Pos)
+p_pos = (p_pos_given_disease * p_disease) + (p_pos_given_healthy * p_healthy)
+
+# Bayes' Theorem: P(D|Pos) = (P(Pos|D) * P(D)) / P(Pos)
+p_disease_given_pos = (p_pos_given_disease * p_disease) / p_pos
+
+# Display results
+print("=== Bayes' Theorem: Diagnostic Scenario ===")
+print(f"Total Probability of Positive Test P(Pos) : {p_pos:.4f}")
+print(f"Posterior Probability P(Disease | Pos)    : {p_disease_given_pos:.4f} ({p_disease_given_pos * 100:.2f}%)")
