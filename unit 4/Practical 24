@@ -1,0 +1,71 @@
+# Practical 24: Alpha-Beta Pruning vs Plain Min-Max Search
+
+import math
+
+# Counters to compare how many nodes each algorithm visits
+minmax_nodes = 0
+alphabeta_nodes = 0
+
+# Sample game tree (leaf node values at depth 3)
+# Structure: root (Max) -> 2 Min nodes -> 4 Max nodes -> 8 leaf values
+leaf_values = [3, 5, 6, 9, 1, 2, 0, -1]
+
+# 1. Plain Min-Max Algorithm
+def minmax(depth, node_index, is_max):
+    global minmax_nodes
+    minmax_nodes += 1
+
+    # Base case: reached a leaf node (depth 3)
+    if depth == 3:
+        return leaf_values[node_index]
+
+    if is_max:
+        left = minmax(depth + 1, node_index * 2, False)
+        right = minmax(depth + 1, node_index * 2 + 1, False)
+        return max(left, right)
+    else:
+        left = minmax(depth + 1, node_index * 2, True)
+        right = minmax(depth + 1, node_index * 2 + 1, True)
+        return min(left, right)
+
+# 2. Alpha-Beta Pruning Algorithm
+def alpha_beta(depth, node_index, is_max, alpha, beta):
+    global alphabeta_nodes
+    alphabeta_nodes += 1
+
+    # Base case: reached a leaf node (depth 3)
+    if depth == 3:
+        return leaf_values[node_index]
+
+    if is_max:
+        best = -math.inf
+        for i in range(2):  # Left child (0) and Right child (1)
+            val = alpha_beta(depth + 1, node_index * 2 + i, False, alpha, beta)
+            best = max(best, val)
+            alpha = max(alpha, best)
+            # Prune remaining branch if beta <= alpha
+            if beta <= alpha:
+                break
+        return best
+    else:
+        best = math.inf
+        for i in range(2):
+            val = alpha_beta(depth + 1, node_index * 2 + i, True, alpha, beta)
+            best = min(best, val)
+            beta = min(beta, best)
+            # Prune remaining branch if beta <= alpha
+            if beta <= alpha:
+                break
+        return best
+
+
+# --- Main Program ---
+print("=== Min-Max vs Alpha-Beta Pruning ===")
+print(f"Leaf Values: {leaf_values}\n")
+
+mm_result = minmax(0, 0, True)
+ab_result = alpha_beta(0, 0, True, -math.inf, math.inf)
+
+print(f"Plain Min-Max Result      : {mm_result}  | Nodes visited: {minmax_nodes}")
+print(f"Alpha-Beta Pruning Result : {ab_result}  | Nodes visited: {alphabeta_nodes}")
+print(f"Nodes saved (pruned)      : {minmax_nodes - alphabeta_nodes}")
