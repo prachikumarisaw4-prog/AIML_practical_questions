@@ -1,0 +1,87 @@
+# Function to unify two predicates (example: Human(x) and Human(John))
+def unify(pred1, pred2):
+    # Split predicate into name and argument: e.g., "Human(x)" -> name="Human", arg="x"
+    name1, arg1 = pred1.strip("~").split("(")
+    name2, arg2 = pred2.strip("~").split("(")
+    arg1 = arg1.rstrip(")")
+    arg2 = arg2.rstrip(")")
+
+    # Predicate names must match to unify
+    if name1 != name2:
+        return None
+
+    # If arguments are already identical, no substitution needed
+    if arg1 == arg2:
+        return {}
+
+    # If arg1 is a variable (lowercase), map it to arg2
+    if arg1.islower():
+        return {arg1: arg2}
+
+    # If arg2 is a variable (lowercase), map it to arg1
+    if arg2.islower():
+        return {arg2: arg1}
+
+    return None
+
+
+# Function to substitute a variable inside a predicate
+def substitute(predicate, subs):
+    for var, val in subs.items():
+        predicate = predicate.replace(f"({var})", f"({val})")
+    return predicate
+
+
+# Function to apply the Resolution Principle on two clauses
+def resolve(clause1, clause2):
+    for p1 in clause1:
+        for p2 in clause2:
+            # Check if one predicate is the negation of the other (e.g., ~Human and Human)
+            if p1.startswith("~") != p2.startswith("~"):
+                # Try to unify them
+                subs = unify(p1, p2)
+                if subs is not None:
+                    # Combine remaining predicates from both clauses
+                    new_clause = [p for p in clause1 if p != p1] + [p for p in clause2 if p != p2]
+                    # Apply the variable substitution to the new clause
+                    new_clause = [substitute(p, subs) for p in new_clause]
+                    return new_clause, subs
+    return None, None
+
+
+# --- Main Program ---
+
+# Knowledge Base in CNF (Conjunctive Normal Form):
+# 1. All humans are mortal: ~Human(x) V Mortal(x)
+# 2. John is human: Human(John)
+kb = [
+    ["~Human(x)", "Mortal(x)"],
+    ["Human(John)"]
+]
+
+# Negated Goal to prove "Mortal(John)"
+negated_goal = ["~Mortal(John)"]
+
+print("=== Knowledge Base ===")
+for clause in kb:
+    print(" ", " V ".join(clause))
+print(f"Negated Goal: {' V '.join(negated_goal)}\n")
+
+# Step 1: Resolve clause 1 and clause 2
+step1_clause, subs1 = resolve(kb[0], kb[1])
+print(f"Step 1: Resolved {kb[0]} and {kb[1]}")
+print(f"  Unification: {subs1}")
+print(f"  Result: {step1_clause}\n")
+
+# Step 2: Resolve result of Step 1 with the negated goal
+if step1_clause:
+    step2_clause, subs2 = resolve(step1_clause, negated_goal)
+    print(f"Step 2: Resolved {step1_clause} and {negated_goal}")
+    print(f"  Unification: {subs2}")
+    print(f"  Result: {step2_clause}\n")
+
+    # If the final clause is empty [], a contradiction is found -> Theorem is PROVED!
+    if step2_clause == []:
+        print("Conclusion: Empty clause [] derived! Theorem 'Mortal(John)' is PROVED.")
+    else:
+        print("Conclusion: Could not prove the theorem.")
