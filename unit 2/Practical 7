@@ -1,0 +1,56 @@
+# Practical 7: Greedy Best-First Search
+
+import heapq
+
+# Creating a graph
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': ['G'],
+    'E': ['G'],
+    'F': ['G'],
+    'G': []
+}
+
+# Heuristic values
+heuristic = {
+    'A': 5,
+    'B': 4,
+    'C': 2,
+    'D': 3,
+    'E': 1,
+    'F': 1,
+    'G': 0
+}
+
+# Greedy Best-First Search
+def greedy_best_first_search(start, goal):
+    priority_queue = [(heuristic[start], start, [start])]
+    visited = set()
+
+    while priority_queue:
+        h, node, path = heapq.heappop(priority_queue)
+
+        if node == goal:
+            return path
+
+        if node in visited:
+            continue
+
+        visited.add(node)
+
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                heapq.heappush(
+                    priority_queue,
+                    (heuristic[neighbor], neighbor, path + [neighbor])
+                )
+
+    return None
+
+# Starting search
+path = greedy_best_first_search('A', 'G')
+
+print("Greedy Best-First Search Path:")
+print(" -> ".join(path))
